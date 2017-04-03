@@ -8,6 +8,7 @@ When VALBAL is in manual mode, it maintains normal operation *except* skipping o
 Manual mode is on by default so that VALBAL doesn't attempt to vent or drop while we're setting it up for the launch (and presumably jiggling it around quite a bit). We then switch into "control" mode via RockBLOCK command right before launch.
 
 **What is `data.INCENTIVE_NOISE`?**
+
 `deltaIncentive` is a dynamically recalculated value that is added to the default incentive threshold of `1`. Its value is inversely proportional to the number of trustworthy BMP sensors -- fewer sensors means greater error in VALBAL's knowledge of its altitude. The fewer the trustworthy sensors, the greater `deltaIncentive` and the incentive thresholds will be, and the harder it is for an action (vent or drop) to be triggered.
 
 **What are the criteria for a vent/drop to be triggered?**
