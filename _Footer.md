@@ -1,1 +1,1 @@
-![SSI logo](http://pasteboard.co/R7iaR8y7G.png)
+![SSI logo](https://cdn.pbrd.co/images/R7iaR8y7G.png)
