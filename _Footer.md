@@ -1,0 +1,1 @@
+![SSI logo](http://pasteboard.co/R7iaR8y7G.png)
