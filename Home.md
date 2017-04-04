@@ -45,7 +45,7 @@ Note that C2 and C3 are both less than 1, so RE_ARM_CONSTANT will end up being g
 **What is `firstBallastDropped`?**
 
 This is related to `altitudeSinceLastDropCorrected`...
-(something about we don't want to be ballasting during our entire ascent, so we only turn on `altitudeSinceLastDropCorrected` once we reach a threshold altitude)
+(something about we don't want to be ballasting during our entire ascent, so we only turn on `altitudeSinceLastDropCorrected` once we reach a threshold altitude, also FILLER)
 **_finish me_**
 
 ## Power States
