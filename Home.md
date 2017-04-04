@@ -22,10 +22,11 @@ Manual mode is on by default so that VALBAL doesn't attempt to vent or drop whil
 ## Controller
 **How is the incentive calculated?**
 
-The incentive is the sum of three terms (mimicking a PID-esque controller):
-2. "Derivative" term = `C1 * ascent rate`
-1. "Proportional" term = `C2 * (current altitude - setpoint)`
-3. "Integral" term = `C3 * (current altitude - altitude of last vent/drop)`
+The incentive is the sum of three terms (mimicking a PID-esque controller on ascent rate):
+
+1. "Proportional" term = `C1 * ascent rate`
+2. "Integral" term = `C2 * (current altitude - setpoint)`
+3. "Derivative" term = `C3 * (current altitude - altitude of last vent/drop)`
 
 **What are `RE_ARM_CONSTANT` and the corrected altitude since last vent/drop?**
 
