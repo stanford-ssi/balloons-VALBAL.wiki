@@ -3,18 +3,19 @@ Welcome to the Balloons VALBAL wiki! Below is a collection of questions we had w
 ## Avionics
 **What are the criteria for a vent/drop to be triggered?**
 
-1. We ask for a force vent/drop via RockBLOCK (`data.FORCE_VALVE`).
-2. The respective incentive exceeds `1 + data.INCENTIVE_NOISE` *and* the respective queue is almost empty. We perform that second check so that we don't continuously add 20 seconds to the queue while the system is still reacting to previous actions.
+1. We ask for a force vent/drop via RockBLOCK, setting the system flag (`data.FORCE_VALVE`).
+This flag sets itself back to false after forcing a valve.
+2. The respective incentive exceeds `1 + data.INCENTIVE_NOISE` *and* the respective queue is almost empty. We perform that second check so that we don't continuously add 20 seconds to the queue while the system is still reacting to previous actions on the order of milliseconds.
 
 **What is `data.INCENTIVE_NOISE`?**
 
-`data.INCENTIVE_NOISE` is the number of BMP sensors that the system no longer trusts. It is added to the default incentive threshold of `1`. 
+`data.INCENTIVE_NOISE` is the assumed error of BMP sensors that the system no longer trusts. It is added to the default incentive threshold of `1`. 
 
 Fewer sensors means greater error in VALBAL's knowledge of its altitude. The fewer the trustworthy sensors, the greater `INCENTIVE_NOISE` and the incentive thresholds will be, and the harder it is for an action (vent or drop) to be triggered.
 
 **What is manual mode and when is it used?**
 
-When VALBAL is in manual mode, it maintains normal operation *except* it skips over the actuation of the valve and ballast. This way, if VALBAL is acting oddly during a mission (like venting or ballasting a lot), we can enable manual mode, see what the controller is thinking without actually letting it act, and debug over RockBLOCK. In manual mode, it's ok for both the valve and ballast incentives to be >= 1 at the same time; in fact we want to see that to help our debugging.
+When VALBAL is in manual mode, it maintains normal operation *except* it skips over the actuation of the valve and ballast. It continues to queue values and simulate counting down, in order to maintain simulated behavior.This way, if VALBAL is acting oddly during a mission (like venting or ballasting a lot), we can enable manual mode, see what the controller is thinking without actually letting it act, and debug over RockBLOCK. In manual mode, it's ok for both the valve and ballast incentives to be >= 1 at the same time; in fact we want to see that to help our debugging.
 
 Manual mode is on by default so that VALBAL doesn't attempt to vent or drop while we're setting it up for launch (and presumably jiggling it around quite a bit). We then switch into "control" mode via RockBLOCK command right before launch.
 
@@ -49,9 +50,9 @@ This is related to `altitudeSinceLastDropCorrected`...
 ## Power States
 **Why do we need to keep track of the power states for RockBLOCK, GPS, and heaters?**
 
-**_finish me_**
+This prevents us from getting stuck in a bootloop, if for example the heaters draw to much current and end up killing the processor. On boot, we read off of EEPROM whether or not we were successfully available to start up. If we are given the go-ahead, we write to EEPROM that we failed to start it up, and then boot up the subsytem and wait a second. If the system crashes, we reboot, and then skip that subsystem. If we don't crash, we write to EEPROM that we were succesfull, and will attempt to startup again on the next boot.
 
 ## GPS
 **What is hot start?**
 
-err i do not know...**_helpp!_**
+In order to operate the GPS at altitude, we need to set it to flight mode. However, doing so requires us setting the registers when we are below the cuttoff altitude, which is impossible to do mid-flight. In order to overcome this, we simulate a restart trough software and not electrical shutdown, so that the bits in the register stay set and the GPS boots up already in flight mode. 
