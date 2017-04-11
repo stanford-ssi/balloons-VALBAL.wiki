@@ -51,9 +51,9 @@ This is related to `altitudeSinceLastDropCorrected`...
 ## Power States
 **Why do we need to keep track of the power states for RockBLOCK, GPS, and heaters?**
 
-This prevents us from getting stuck in a bootloop, if for example the heaters draw to much current and end up killing the processor. On boot, we read off of EEPROM whether or not we were successfully available to start up. If we are given the go-ahead, we write to EEPROM that we failed to start it up, and then boot up the subsytem and wait a second. If the system crashes, we reboot, and then skip that subsystem. If we don't crash, we write to EEPROM that we were succesfull, and will attempt to startup again on the next boot.
+This prevents us from getting stuck in a bootloop if, for example, the heaters draw to much current and end up killing the processor. On boot, we read off of EEPROM whether or not we were successfully available to start up. If we are given the go-ahead, we write to EEPROM that we failed to start it up, and then boot up the subsystem and wait a second. If the system crashes, we reboot, and then skip that subsystem. If we don't crash, we write to EEPROM that we were successful, and will attempt to startup again on the next boot.
 
 ## GPS
 **What is hot start?**
 
-In order to operate the GPS at altitude, we need to set it to flight mode. However, doing so requires us setting the registers when we are below the cuttoff altitude, which is impossible to do mid-flight. In order to overcome this, we simulate a restart trough software and not electrical shutdown, so that the bits in the register stay set and the GPS boots up already in flight mode. 
+In order to operate the GPS at altitude, we need to set it to flight mode. However, doing so requires us setting the registers when we are below the cutoff altitude, which is impossible to do mid-flight. In order to overcome this, we simulate a restart trough software and not electrical shutdown, so that the bits in the register stay set and the GPS boots up already in flight mode. 
